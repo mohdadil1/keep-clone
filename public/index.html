@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keep Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Keep Clone home">
+        <span class="brand-mark">K</span>
+        <span>
+          <span class="brand-title">Keep Clone</span>
+          <span class="brand-subtitle">Notes that stay tidy</span>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <span class="session-pill" id="session-status">Signed out</span>
+        <button class="ghost-button hidden" id="logout-button" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="workspace-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Private notes dashboard</p>
+          <h1>Capture ideas, tasks, and reminders without the clutter.</h1>
+          <p class="hero-text">Sign in, choose a color, and keep your notes arranged in a responsive board that works cleanly on phones, tablets, and desktop screens.</p>
+        </div>
+
+        <form class="auth-panel" id="auth-form">
+          <div>
+            <p class="panel-kicker">Account</p>
+            <h2>Welcome back</h2>
+          </div>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter password" required>
+
+          <div class="auth-actions">
+            <button type="submit" data-auth-action="login">Login</button>
+            <button class="secondary-button" type="button" id="register-button">Register</button>
+          </div>
+
+          <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="composer-section" aria-labelledby="composer-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">New note</p>
+            <h2 id="composer-title">Add something worth remembering</h2>
+          </div>
+        </div>
+
+        <form id="new-note" class="note-composer">
+          <input type="text" id="title" name="title" placeholder="Title" maxlength="90" required>
+          <textarea id="body" name="body" placeholder="Take a note..." rows="5" required></textarea>
+
+          <div class="composer-footer">
+            <label class="color-picker" for="color">
+              <span>Color</span>
+              <input type="color" id="color" name="color" value="#fff8b8">
+            </label>
+            <button type="submit">Add Note</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="notes-section" aria-labelledby="notes-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Board</p>
+            <h2 id="notes-title">Your notes</h2>
+          </div>
+          <span class="count-pill" id="notes-count">0 notes</span>
+        </div>
+
+        <div class="empty-state" id="empty-state">
+          <h3>No notes yet</h3>
+          <p>Create your first note and it will appear here.</p>
+        </div>
+
+        <div class="grid" id="notes"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
